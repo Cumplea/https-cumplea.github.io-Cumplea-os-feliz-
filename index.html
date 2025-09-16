@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Feliz cumpleaños Isma</title>
+  <style>
+    :root{--curtain:#b0001b;--gold:#ffd54a}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, sans-serif;color:#222;overflow:hidden}
+
+    /* Escena 1 */
+    .stage-wrap{position:relative;height:100vh;background:linear-gradient(180deg,#160018 0%, #321 60%);overflow:hidden}
+    .stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;padding-top:60px}
+
+    /* Cortinas */
+    .curtain{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(180deg,#9b0016,#c20020);box-shadow:inset 0 10px 30px rgba(0,0,0,0.3);z-index:8;}
+    .curtain.left{left:0;transform-origin:left}
+    .curtain.right{right:0;transform-origin:right}
+    @keyframes openLeft {from{transform:translateX(0)}to{transform:translateX(-110%)}}
+    @keyframes openRight{from{transform:translateX(0)}to{transform:translateX(110%)}}
+    .curtain.left.open{animation:openLeft 1.6s ease-in-out forwards}
+    .curtain.right.open{animation:openRight 1.6s ease-in-out forwards}
+
+    /* Título */
+    .title{position:relative;z-index:6;color:var(--gold);font-size:2.8rem;text-align:center;opacity:0;transform:translateY(10px);transition:opacity 1s ease, transform 1s ease;margin-bottom:30px}
+    .title.show{opacity:1;transform:translateY(0)}
+
+    /* Video */
+    .video-wrap{position:relative;z-index:5;opacity:0;transition:opacity 1s ease;margin-top:20px;}
+    video{max-width:90vw;max-height:65vh;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+
+    /* Confetti */
+    .confetti-canvas{position:absolute;inset:0;pointer-events:none;z-index:3}
+
+    /* Botón Pastel */
+    #nextBtn {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      width: 120px;
+      height: 120px;
+      cursor: pointer;
+      display: none;
+      z-index: 20;
+      transition: transform 0.3s ease;
+    }
+    #nextBtn:hover { transform: scale(1.1); }
+
+    /* Escena 2 (Libro) */
+    #bookPage {display:none; height:100vh; background:#f5f5dc; display:flex; align-items:center; justify-content:center;}
+    .book {width:80%; height:80%; display:flex; box-shadow:0 10px 30px rgba(0,0,0,.4); border-radius:10px; overflow:hidden;}
+    .page {flex:1; padding:40px; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#fff;}
+    .page img{max-width:100%; max-height:100%; border-radius:12px; object-fit:cover;}
+    .page h2 {font-size:2rem; margin-bottom:20px;}
+    .page p {font-size:1.4rem; line-height:1.8rem;}
+
+    /* Animación página */
+    .page-flip {animation:flipPage 1s forwards;}
+    @keyframes flipPage {
+      from {transform:rotateY(0);}
+      to {transform:rotateY(-180deg);}
+    }
+
+    /* --- SOLO ajuste de tamaño/espaciado del texto en la página derecha del libro --- */
+    .book > .page:nth-child(2) {
+      box-sizing: border-box;
+      padding: 34px;
+    }
+
+    .book > .page:nth-child(2) h2 {
+      font-size: 1.25rem;
+      margin: 0 0 10px;
+      line-height: 1.18;
+      text-align: center;
+      word-break: break-word;
+    }
+
+    .book > .page:nth-child(2) p {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: 0 0 10px;
+      text-align: justify;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Escena 1 -->
+  <section id="stageSection" class="stage-wrap">
+    <canvas id="confetti" class="confetti-canvas"></canvas>
+    <div class="curtain left" id="curtainLeft"></div>
+    <div class="curtain right" id="curtainRight"></div>
+
+    <div class="stage" id="stage">
+      <div class="title" id="mainTitle">¡Feliz cumpleaños Guapooo!</div>
+      <div class="video-wrap" id="videoWrap">
+        <video id="bdayVideo" autoplay controls>
+          <source src="Las Mañanitas por HOMERO SIMPSON_.mp4" type="video/mp4">
+          Tu navegador no soporta video.
+        </video>
+      </div>
+    </div>
+
+    <!-- Botón Pastel -->
+    <img id="nextBtn" src="https://static.vecteezy.com/system/resources/previews/024/072/618/large_2x/number-28-with-a-candle-png.png" alt="Siguiente pastel">
+  </section>
+
+  <!-- Escena 2 (Libro) -->
+  <section id="bookPage">
+    <div class="book">
+      <div class="page">
+        <img src="FOTO-DOS.jpeg" alt="Foto izquierda">
+      </div>
+      <div class="page">
+        <h2>FELIZ, FELIZ, FELIZ CUMPLEAÑOS GUAPO 🥳 </h2>
+        <p>
+          Hoy celebramos tu vida, tu cumpleaños, celebramos tu feliz vuelta al sol.  
+          Que este nuevo año te traiga alegría, fortaleza y momentos que te hagan sonreír,  
+          porque mereces todo lo bueno que la vida tiene preparado para ti.💗 
+        </p>
+        <p>
+          Me llena de alegría haber podido compartir contigo un pedacito de tu vida.  
+          Eres un hombre valioso y especial, eres alguien que ilumina con su presencia y hoy simplemente quiero desearte lo mejor.  
+          <br>Eres increíble precioso. Feliz vuelta al sol guapo 💗 
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const leftCurtain = document.getElementById('curtainLeft');
+    const rightCurtain = document.getElementById('curtainRight');
+    const mainTitle = document.getElementById('mainTitle');
+    const videoWrap = document.getElementById('videoWrap');
+    const nextBtn = document.getElementById('nextBtn');
+    const stageSection = document.getElementById('stageSection');
+    const bookPage = document.getElementById('bookPage');
+
+    window.addEventListener('load', ()=>{
+      setTimeout(()=>{ leftCurtain.classList.add('open'); rightCurtain.classList.add('open'); }, 400);
+      setTimeout(()=>{ mainTitle.classList.add('show'); startConfetti(); }, 1800);
+      setTimeout(()=>{ videoWrap.style.opacity=1 }, 2500);
+    });
+
+    // Mostrar pastel después de 6s de video
+    const video = document.getElementById('bdayVideo');
+    video.addEventListener('play', ()=>{
+      setTimeout(()=>{ nextBtn.style.display = 'block'; }, 6000);
+    });
+
+    // Cambiar a libro al hacer clic en pastel
+    nextBtn.addEventListener('click', ()=>{
+      stageSection.style.display = 'none';
+      bookPage.style.display = 'flex';
+    });
+
+    // --- Confetti ---
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W,H,particles=[];
+    function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+    window.addEventListener('resize',resize);resize();
+    function startConfetti(){
+      particles=[];
+      for(let i=0;i<250;i++) particles.push(newParticle());
+      requestAnimationFrame(draw);
+      setTimeout(()=>{particles=[]},6000);
+    }
+    function newParticle(){
+      return {x:Math.random()*W,y:-10, vx:(Math.random()-0.5)*4, vy:1+Math.random()*6, r:4+Math.random()*6, color:randColor(), rot:Math.random()*360, rotSpeed:(Math.random()-0.5)*10}
+    }
+    function randColor(){const c=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93'];return c[Math.floor(Math.random()*c.length)]}
+    function draw(){ctx.clearRect(0,0,W,H);particles.forEach((p,i)=>{
+      p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.rot += p.rotSpeed*0.05;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.r/2, -p.r/2, p.r, p.r*1.6);
+      ctx.restore();
+      if(p.y>H+20) particles[i]=newParticle();
+    });
+      if(particles.length) requestAnimationFrame(draw);
+    }
+  </script>
+</body>
+</html>
+
